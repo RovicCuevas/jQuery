@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Login Page</title>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+</head>
+<body>
+  <div class="login">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" name="username" placeholder="Username">
+      <input type="password" name="password" placeholder="Password">
+
+      <div class="check">
+        <label><input type="checkbox">Remember me</label>
+        <a href="#" class="forgot">Forgot Password?</a>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <div class="register">
+        <p>Don't have an account? <a href="index.html" class="register-link">Register here</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      $("#loginForm").validate({
+        rules: {
+          username: "required",
+          password: "required"
+        },
+        messages: {
+          username: "Please enter your username",
+          password: "Please enter your password"
+        },
+        submitHandler: function (form) {
+          let username = $("input[name='username']").val();
+          let password = $("input[name='password']").val();
+
+          let savedUsername = localStorage.getItem("username");
+          let savedPassword = localStorage.getItem("password");
+
+          if (username === savedUsername && password === savedPassword) {
+            alert("Login successful!");
+            localStorage.setItem("loggedInUser", username); 
+            window.location.href = "landing.html";
+          } else {
+            alert("Invalid username or password!");
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

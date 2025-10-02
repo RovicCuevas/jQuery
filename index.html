@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Register</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+</head>
+<body>
+    <div class="create">
+        <h2>Create Account</h2>
+        <form id="registerForm">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            <button type="submit">Register</button>
+
+            <div class="Login">
+                <p>Already have an account? <a href="login.html" class="login-link">Login Here</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        $("#registerForm").validate({
+          rules: {
+            username: {
+              required: true,
+              minlength: 5,
+              maxlength: 10
+            },
+            email: {
+              required: true,
+              email: true
+            },
+            password: {
+              required: true,
+              minlength: 7,
+              maxlength: 15
+            },
+            confirm_password: {
+              required: true,
+              equalTo: "input[name='password']"
+            }
+          },
+          messages: {
+            username: {
+              required: "Please enter a username",
+              minlength: "5 characters required",
+              maxlength: "No more than 10 characters"
+            },
+            email: {
+              required: "Please enter your email",
+              email: "Enter a valid email address"
+            },
+            password: {
+              required: "Please provide a password",
+              minlength: "Password must be at least 7 characters"
+            },
+            confirm_password: {
+              required: "Please confirm your password",
+              equalTo: "Passwords do not match"
+            }
+          },
+          submitHandler: function (form) {
+            let username = $("input[name='username']").val();
+            let password = $("input[name='password']").val();
+            let email = $("input[name='email']").val();
+            
+            localStorage.setItem("username", username);
+            localStorage.setItem("password", password);
+            localStorage.setItem("email", email);
+
+            alert("Registration successful! You can now login.");
+            window.location.href = "login.html";
+          }
+        });
+      });
+    </script>
+</body>
+</html>
